@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebAura | Website & Gift Cards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial,sans-serif;background:#0f1020;color:#f2f2f7;line-height:1.5}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;position:sticky;top:0;background:#0f1020ee;backdrop-filter:blur(8px);z-index:5;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:20px}
+nav a{margin-left:14px;text-decoration:none;font-size:14px;opacity:.85}
+.hero{text-align:center;padding:60px 20px 40px}
+.hero h1{font-size:clamp(28px,6vw,48px);margin-bottom:10px}
+.hero p{opacity:.8;max-width:560px;margin:0 auto 22px}
+.btn{display:inline-block;background:linear-gradient(135deg,#ff4d8d,#7c4dff);color:#fff;border:0;padding:12px 22px;border-radius:30px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:#2a2c4a}
+section{max-width:960px;margin:0 auto;padding:40px 20px}
+h2{font-size:26px;margin-bottom:6px}
+.sub{opacity:.7;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.box{background:#1a1b36;border-radius:16px;padding:18px}
+.box .n{width:34px;height:34px;border-radius:50%;background:#ff4d8d;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+.box h3{font-size:16px;margin-bottom:4px}
+.box p{font-size:14px;opacity:.75}
+form,.card-wrap{background:#1a1b36;border-radius:16px;padding:20px}
+label{display:block;font-size:13px;margin:12px 0 4px;opacity:.85}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #33355c;background:#0f1020;color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+canvas{width:100%;border-radius:14px;background:#000}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;padding:30px 20px;opacity:.6;font-size:13px}
+@media(max-width:700px){.gift{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" id="brand1"></div>
+  <nav><a href="#web">Website</a><a href="#book">Appointment</a><a href="#gift">Gift Card</a><a href="https://instagram.com/ash.maxx_" target="_blank">Instagram</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Website banwao ya apne dil ki baat <span style="color:#ff4d8d">Gift Card</span> mein likhwao 💌</h1>
+  <p>Business ke liye professional website, aur apni khaas ke liye pyaar bhara ya sorry wala digital card — sab ek jagah.</p>
+  <a class="btn" href="#book">Appointment Book Karo</a>
+  <a class="btn alt" href="#gift">Gift Card Banao</a>
+</div>
+
+<section id="web">
+  <h2>Website kaise banti hai?</h2>
+  <p class="sub">Simple 4 steps mein aapki website ready.</p>
+  <div class="grid">
+    <div class="box"><div class="n">1</div><h3>Appointment</h3><p>Neeche form bharo, hum Instagram pe baat karenge.</p></div>
+    <div class="box"><div class="n">2</div><h3>Zarurat samajhna</h3><p>Aapka business, kitne pages, kaisa design — sab decide hoga.</p></div>
+    <div class="box"><div class="n">3</div><h3>Design & Build</h3><p>Hum website banate hain, aap changes bata sakte ho.</p></div>
+    <div class="box"><div class="n">4</div><h3>Live</h3><p>Website internet pe live, aapke naam se.</p></div>
+  </div>
+</section>
+
+<section id="book">
+  <h2>Appointment Book Karo</h2>
+  <p class="sub">Form bharo, button dabao — message copy hoga aur Instagram DM khul jayega, bas paste karke send kar do.</p>
+  <form id="bookForm">
+    <div class="row">
+      <div><label>Aapka naam</label><input id="bName" required></div>
+      <div><label>Instagram ID (optional)</label><input id="bPhone" placeholder="@aapkaid"></div>
+    </div>
+    <label>Kya chahiye?</label>
+    <select id="bType">
+      <option>Business Website</option>
+      <option>Portfolio Website</option>
+      <option>Online Shop</option>
+      <option>Gift Card</option>
+      <option>Kuch aur</option>
+    </select>
+    <div class="row">
+      <div><label>Date</label><input id="bDate" type="date" required></div>
+      <div><label>Time</label><input id="bTime" type="time" required></div>
+    </div>
+    <label>Details (optional)</label>
+    <textarea id="bMsg" placeholder="Apne business ya idea ke baare mein likho"></textarea>
+    <div class="btns"><button class="btn" type="submit">Instagram pe Appointment Bhejo</button></div>
+  </form>
+</section>
+
+<section id="gift">
+  <h2>Gift Card Banao 💝</h2>
+  <p class="sub">Apni girlfriend ka naam aur message likho, card tayyar.</p>
+  <div class="card-wrap gift">
+    <div>
+      <label>Kiske liye? (Name)</label>
+      <input id="gName" placeholder="Jaise: Riya" value="Riya">
+      <label>Card ka type</label>
+      <select id="gType">
+        <option value="heart">❤️ Dil / I Love You</option>
+        <option value="sorry">🥺 Sorry</option>
+        <option value="bday">🎂 Birthday</option>
+        <option value="miss">💭 Miss You</option>
+      </select>
+      <label>Message</label>
+      <textarea id="gMsg">Tum meri zindagi ki sabse khoobsurat wajah ho.</textarea>
+      <label>Tumhara naam (kisne bheja)</label>
+      <input id="gFrom" placeholder="Jaise: Rahul">
+      <div class="btns">
+        <button class="btn" id="dl" type="button">Card Download Karo</button>
+        <button class="btn alt" id="order" type="button">Instagram pe Order Karo</button>
+      </div>
+    </div>
+    <div><canvas id="cv" width="800" height="560"></canvas></div>
+  </div>
+</section>
+
+<div id="toast" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ff4d8d;color:#fff;padding:12px 18px;border-radius:12px;z-index:9;max-width:90%;text-align:center;font-size:14px"></div>
+<footer id="foot"></footer>
+
+<script>
+/* ====== YAHAN APNI DETAILS BADLO ====== */
+const OWNER = "WebAura";          // apna ya business ka naam
+const INSTA = "ash.maxx_";           // Instagram username
+/* ======================================= */
+
+document.getElementById('brand1').textContent = OWNER;
+document.getElementById('foot').innerHTML = "© " + new Date().getFullYear() + " " + OWNER + ". All rights reserved. · <a href='https://instagram.com/"+INSTA+"' target='_blank'>@"+INSTA+"</a>";
+document.title = OWNER + " | Website & Gift Cards";
+
+function toast(m){const d=document.getElementById('toast');d.textContent=m;d.style.display='block';setTimeout(()=>d.style.display='none',5000)}
+function sendIG(t){
+  const open=()=>window.open("https://ig.me/m/"+INSTA,'_blank');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>{toast("Message copy ho gaya! Instagram mein paste karke send karo.");open()}).catch(()=>{prompt("Ye message copy karke Instagram DM mein bhejo:",t);open()});
+  }else{prompt("Ye message copy karke Instagram DM mein bhejo:",t);open()}
+}
+
+document.getElementById('bDate').min = new Date().toISOString().split('T')[0];
+
+document.getElementById('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const g = id => document.getElementById(id).value;
+  const t = "Namaste " + OWNER + ",\nMujhe appointment book karni hai.\n\nNaam: " + g('bName') +
+    "\nInstagram ID: " + (g('bPhone') || "-") + "\nService: " + g('bType') + "\nDate: " + g('bDate') +
+    "\nTime: " + g('bTime') + "\nDetails: " + (g('bMsg') || "-");
+  sendIG(t);
+});
+
+/* ---------- Gift Card ---------- */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const themes = {
+  heart:{bg:['#ff4d8d','#7c1d4a'],title:'I Love You',emoji:'heart'},
+  sorry:{bg:['#4a5a8a','#1a2038'],title:'I\'m Sorry',emoji:'tear'},
+  bday:{bg:['#ffb347','#d6336c'],title:'Happy Birthday',emoji:'star'},
+  miss:{bg:['#7c4dff','#2a1a66'],title:'Miss You',emoji:'heart'}
+};
+
+function heart(x,y,s,color){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(0,0.3);
+  ctx.bezierCurveTo(-1,-0.5,-0.6,-1.1,0,-0.6);
+  ctx.bezierCurveTo(0.6,-1.1,1,-0.5,0,0.3);
+  ctx.fill();ctx.restore();
+}
+function star(x,y,r,color){
+  ctx.save();ctx.fillStyle=color;ctx.beginPath();
+  for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r/2.3:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}
+  ctx.closePath();ctx.fill();ctx.restore();
+}
+function tear(x,y,s){
+  ctx.save();ctx.fillStyle='#8ec5ff';ctx.beginPath();
+  ctx.moveTo(x,y-s);ctx.bezierCurveTo(x+s,y,x+s*0.8,y+s,x,y+s);
+  ctx.bezierCurveTo(x-s*0.8,y+s,x-s,y,x,y-s);ctx.fill();ctx.restore();
+}
+function wrap(text,x,y,maxW,lh){
+  const words=text.split(/\s+/);let line='';
+  for(const w of words){
+    const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);line=w;y+=lh}else line=test;
+  }
+  ctx.fillText(line,x,y);return y;
+}
+function draw(){
+  const type=document.getElementById('gType').value, th=themes[type];
+  const name=document.getElementById('gName').value.trim()||'Tumhare liye';
+  const msg=document.getElementById('gMsg').value.trim();
+  const from=document.getElementById('gFrom').value.trim();
+  const W=cv.width,H=cv.height;
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // decoration
+  const pos=[[80,90,40],[720,80,34],[110,480,30],[700,470,44],[400,60,22],[60,290,24],[745,280,26]];
+  ctx.globalAlpha=.35;
+  pos.forEach(([x,y,s])=>{
+    if(th.emoji==='heart')heart(x,y+s/2,s*1.6,'#fff');
+    else if(th.emoji==='star')star(x,y,s*.8,'#fff');
+    else tear(x,y,s*.6);
+  });
+  ctx.globalAlpha=1;
+  ctx.textAlign='center';ctx.fillStyle='#fff';
+  ctx.font='bold 54px Georgia,serif';ctx.fillText(th.title,W/2,130);
+  ctx.font='italic 34px Georgia,serif';ctx.fillText('Dear '+name+',',W/2,200);
+  ctx.font='28px Georgia,serif';
+  const endY=wrap(msg,W/2,270,560,40);
+  if(from){ctx.font='italic 28px Georgia,serif';ctx.fillText('— '+from,W/2,Math.max(endY+70,430))}
+  // center icon
+  if(th.emoji==='heart')heart(W/2,525,34,'#fff');
+  ctx.font='14px system-ui';ctx.globalAlpha=.7;ctx.fillText(OWNER,W/2,H-12);ctx.globalAlpha=1;
+}
+['gName','gType','gMsg','gFrom'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+document.getElementById('dl').onclick=()=>{
+  draw();const a=document.createElement('a');
+  a.download='gift-card-'+(document.getElementById('gName').value||'card')+'.png';
+  a.href=cv.toDataURL('image/png');a.click();
+};
+document.getElementById('order').onclick=()=>{
+  const g=id=>document.getElementById(id).value;
+  const t="Namaste "+OWNER+", mujhe gift card chahiye.\n\nKiske liye: "+g('gName')+"\nType: "+
+    document.getElementById('gType').selectedOptions[0].text+"\nMessage: "+g('gMsg')+"\nKisne bheja: "+(g('gFrom')||'-');
+  sendIG(t);
+};
+draw();
+</script>
+</body>
+</html>
